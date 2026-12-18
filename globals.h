@@ -18,28 +18,59 @@ struct Pick {
     long long timestamp;
 };
 
-inline const size_t track1Size = 88;
+// Simple starter chart (no music yet)
+inline const size_t track1Size = 24;
 inline Pick track1[track1Size] = {
-    { static_cast<KeyboardKey>(49), 0 }, { static_cast<KeyboardKey>(50), 409 }, { static_cast<KeyboardKey>(51), 818 }, { static_cast<KeyboardKey>(52), 1227 }, { static_cast<KeyboardKey>(49), 1909 }, { static_cast<KeyboardKey>(49), 2182 }, { static_cast<KeyboardKey>(50), 2591 }, { static_cast<KeyboardKey>(50), 2864 }, { static_cast<KeyboardKey>(51), 3272 }, { static_cast<KeyboardKey>(51), 3545 }, { static_cast<KeyboardKey>(52), 4091 }, { static_cast<KeyboardKey>(49), 4909 }, { static_cast<KeyboardKey>(49), 5182 }, { static_cast<KeyboardKey>(50), 5591 }, { static_cast<KeyboardKey>(50), 5864 }, { static_cast<KeyboardKey>(51), 6273 }, { static_cast<KeyboardKey>(51), 6546 }, { static_cast<KeyboardKey>(52), 6955 }, { static_cast<KeyboardKey>(51), 7364 }, { static_cast<KeyboardKey>(50), 7773 }, { static_cast<KeyboardKey>(49), 8045 }, { static_cast<KeyboardKey>(49), 8182 }, { static_cast<KeyboardKey>(49), 8318 }, { static_cast<KeyboardKey>(50), 8591 }, { static_cast<KeyboardKey>(50), 8727 }, { static_cast<KeyboardKey>(50), 8864 }, { static_cast<KeyboardKey>(51), 9136 }, { static_cast<KeyboardKey>(51), 9273 }, { static_cast<KeyboardKey>(51), 9409 }, { static_cast<KeyboardKey>(52), 9682 }, { static_cast<KeyboardKey>(49), 10364 }, { static_cast<KeyboardKey>(49), 10500 }, { static_cast<KeyboardKey>(49), 10636 }, { static_cast<KeyboardKey>(50), 10909 }, { static_cast<KeyboardKey>(50), 11045 }, { static_cast<KeyboardKey>(50), 11181 }, { static_cast<KeyboardKey>(51), 11454 }, { static_cast<KeyboardKey>(51), 11590 }, { static_cast<KeyboardKey>(51), 11727 }, { static_cast<KeyboardKey>(52), 12000 }, { static_cast<KeyboardKey>(49), 12818 }, { static_cast<KeyboardKey>(49), 12955 }, { static_cast<KeyboardKey>(49), 13091 }, { static_cast<KeyboardKey>(50), 13364 }, { static_cast<KeyboardKey>(50), 13500 }, { static_cast<KeyboardKey>(50), 13637 }, { static_cast<KeyboardKey>(51), 13909 }, { static_cast<KeyboardKey>(51), 14046 }, { static_cast<KeyboardKey>(51), 14182 }, { static_cast<KeyboardKey>(52), 14454 }, { static_cast<KeyboardKey>(52), 14591 }, { static_cast<KeyboardKey>(52), 14727 }, { static_cast<KeyboardKey>(51), 15000 }, { static_cast<KeyboardKey>(51), 15136 }, { static_cast<KeyboardKey>(51), 15272 }, { static_cast<KeyboardKey>(52), 15545 }, { static_cast<KeyboardKey>(52), 15682 }, { static_cast<KeyboardKey>(52), 15818 }, { static_cast<KeyboardKey>(51), 16091 }, { static_cast<KeyboardKey>(51), 16227 }, { static_cast<KeyboardKey>(51), 16363 }, { static_cast<KeyboardKey>(52), 16637 }, { static_cast<KeyboardKey>(52), 16773 }, { static_cast<KeyboardKey>(52), 16909 }, { static_cast<KeyboardKey>(49), 17182 }, { static_cast<KeyboardKey>(49), 17318 }, { static_cast<KeyboardKey>(49), 17455 }, { static_cast<KeyboardKey>(50), 17727 }, { static_cast<KeyboardKey>(50), 17864 }, { static_cast<KeyboardKey>(50), 18000 }, { static_cast<KeyboardKey>(51), 18273 }, { static_cast<KeyboardKey>(51), 18409 }, { static_cast<KeyboardKey>(51), 18545 }, { static_cast<KeyboardKey>(52), 18818 }, { static_cast<KeyboardKey>(52), 18955 }, { static_cast<KeyboardKey>(52), 19091 }, { static_cast<KeyboardKey>(51), 19363 }, { static_cast<KeyboardKey>(51), 19500 }, { static_cast<KeyboardKey>(51), 19636 }, { static_cast<KeyboardKey>(52), 19908 }, { static_cast<KeyboardKey>(52), 20044 }, { static_cast<KeyboardKey>(52), 20181 }, { static_cast<KeyboardKey>(51), 20454 }, { static_cast<KeyboardKey>(51), 20591 }, { static_cast<KeyboardKey>(51), 20727 }, { static_cast<KeyboardKey>(52), 20999 }, { static_cast<KeyboardKey>(52), 21272 }, { static_cast<KeyboardKey>(52), 21545 }
+    { KEY_ONE,   500 },
+    { KEY_TWO,   1000 },
+    { KEY_THREE, 1500 },
+    { KEY_FOUR,  2000 },
+    { KEY_ONE,   2600 },
+    { KEY_TWO,   3100 },
+    { KEY_THREE, 3600 },
+    { KEY_FOUR,  4100 },
+    { KEY_FOUR,  4700 },
+    { KEY_THREE, 5200 },
+    { KEY_TWO,   5700 },
+    { KEY_ONE,   6200 },
+    { KEY_ONE,   6800 },
+    { KEY_THREE, 7300 },
+    { KEY_TWO,   7800 },
+    { KEY_FOUR,  8300 },
+    { KEY_TWO,   8900 },
+    { KEY_ONE,   9400 },
+    { KEY_FOUR,  9900 },
+    { KEY_THREE, 10400 },
+    { KEY_ONE,   11000 },
+    { KEY_TWO,   11400 },
+    { KEY_THREE, 11800 },
+    { KEY_FOUR,  12200 }
 };
 
-inline Pick* track;
-inline size_t trackSize;
+inline Pick* track = nullptr;
+inline size_t trackSize = 0;
 
 // UI
 inline constexpr float SCREEN_SCALE_DIVISOR = 700.0f;
 inline float unscaledKeySize = 80.0f;
-inline float bridgeOffset = 0.9f;
+inline float bridgeOffset = 0.85f;
 inline float stringWidth = 3.0f;
-inline float barsDistance = 517.0f / 2.0f; // ms
-inline float barsWidth = 2.0f;
 
 inline Vector2 screenSize;
 inline float screenScale;
 inline float keySize;
 
+// Different color for each of the 4 lanes
+inline Color laneColors[4] = {
+    SKYBLUE,
+    MAGENTA,
+    GREEN,
+    GOLD
+};
+
 // Text
 inline Font defaultFont;
+inline bool hasCustomFont = false;
 
 struct Text {
     std::string str;
@@ -52,30 +83,28 @@ struct Text {
     Vector2 position = { 0.5f, 0.5f };
 };
 
-Text menuText = {
+inline Text menuText = {
     "Press Enter to Start",
     WHITE,
     &defaultFont,
-    40.0f,
-    4.0f,
-    { 0.5f, 0.85f }
+    36.0f,
+    3.0f,
+    { 0.5f, 0.80f }
 };
 
-Text endSubtitle = {
+inline Text endSubtitle = {
     "Press Enter to Restart",
     WHITE,
     &defaultFont,
-    40.0f,
-    4.0f,
-    { 0.5f, 0.85f }
+    36.0f,
+    3.0f,
+    { 0.5f, 0.82f }
 };
 
 // Textures
 inline Texture2D key1Texture, key2Texture, key3Texture, key4Texture;
 inline Texture2D logotypeTexture;
-
-// Sounds
-inline Sound key1Sound, key2Sound, key3Sound, key4Sound, keyMissSound;
+inline bool hasTextures = false;
 
 // Program State
 inline enum ProgramState {
@@ -87,8 +116,9 @@ inline enum ProgramState {
 // track.h
 inline void loadTrack();
 inline void unloadTrack();
+inline void resetGame();
 inline bool isValidStroke(KeyboardKey key, long long ms);
-inline void registerKeyPress(unsigned int key);
+inline void registerKeyPress(KeyboardKey key);
 inline void checkForLateKeys();
 
 // graphics.h
@@ -101,16 +131,12 @@ inline void drawKeys();
 inline void drawEndScreen();
 
 // assets.h
-void loadImages();
-void unloadImages();
-void drawTexture(const Texture2D& texture, Vector2 pos, float size);
-void drawTexture(const Texture2D& texture, Vector2 pos, Vector2 size);
-void loadSounds();
-void unloadSounds();
-void play(const Sound& sound);
-void stop(const Sound& sound);
-void loadFonts();
-void unloadFonts();
+inline void loadImages();
+inline void unloadImages();
+inline void drawTexture(const Texture2D& texture, Vector2 pos, float size);
+inline void drawTexture(const Texture2D& texture, Vector2 pos, Vector2 size);
+inline void loadFonts();
+inline void unloadFonts();
 
 // Utility
 inline long long dtmsSince(const std::chrono::time_point<std::chrono::steady_clock> t)

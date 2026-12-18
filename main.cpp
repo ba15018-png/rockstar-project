@@ -9,27 +9,27 @@ void update()
 {
     switch (programState) {
     case menuState:
-        // TODO
-        programState = playingState;
-        startTime = std::chrono::steady_clock::now() + std::chrono::milliseconds(trackSpacing);
+        if (IsKeyPressed(KEY_ENTER)) {
+            resetGame();
+            programState = playingState;
+        }
         break;
     case playingState:
         for (int key = KEY_ONE; key <= KEY_FOUR; key++) {
-            if (IsKeyPressed(key))
-                registerKeyPress(key);
+            if (IsKeyPressed(key)) {
+                registerKeyPress(static_cast<KeyboardKey>(key));
+            }
         }
 
         checkForLateKeys();
 
         if (dtmsSince(startTime) > track[trackSize - 1].timestamp + trackSpacing) {
-            // TODO
+            programState = endState;
         }
-
         break;
     case endState:
         if (IsKeyPressed(KEY_ENTER)) {
             programState = menuState;
-            // TODO
         }
         break;
     }
@@ -57,12 +57,9 @@ int main()
     SetConfigFlags(FLAG_VSYNC_HINT);
     InitWindow(1280, 720, "Rockstar");
     SetTargetFPS(60);
-    HideCursor();
 
-    InitAudioDevice();
     InitGraphics();
     loadImages();
-    loadSounds();
     loadFonts();
     loadTrack();
 
@@ -70,18 +67,14 @@ int main()
         update();
 
         BeginDrawing();
-
         ClearBackground(BLACK);
         draw();
-
         EndDrawing();
     }
 
     unloadTrack();
     unloadFonts();
-    unloadSounds();
     unloadImages();
-    CloseAudioDevice();
     CloseWindow();
 
     return 0;
